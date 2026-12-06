@@ -47,7 +47,7 @@ export const patientsApi = {
     search?: string;
     page?: number;
     limit?: number;
-    sortBy?: 'nom' | 'numeroDossier';
+    sortBy?: 'nom' | 'numeroDossier' | 'createdAt';
     sortOrder?: 'asc' | 'desc';
     estProspect?: 'true' | 'false';
   }) => api.get<PaginatedPatients>('/patients', { params }).then((r) => r.data),

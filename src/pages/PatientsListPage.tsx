@@ -11,12 +11,19 @@ import { NewPatientDialog } from '@/components/patients/NewPatientDialog';
 
 // Tri de la liste (2026-10-02) : "sort" combine le champ et le sens en
 // une seule valeur pour un <select> simple à utiliser.
-type SortOption = 'nom-asc' | 'numeroDossier-asc' | 'numeroDossier-desc';
+type SortOption =
+  | 'nom-asc'
+  | 'numeroDossier-asc'
+  | 'numeroDossier-desc'
+  | 'createdAt-desc'
+  | 'createdAt-asc';
 
 const SORT_OPTIONS: { value: SortOption; label: string }[] = [
   { value: 'nom-asc', label: 'Nom (A → Z)' },
   { value: 'numeroDossier-asc', label: 'N° de dossier (croissant)' },
   { value: 'numeroDossier-desc', label: 'N° de dossier (décroissant)' },
+  { value: 'createdAt-desc', label: 'Date d’ajout (plus récents)' },
+  { value: 'createdAt-asc', label: 'Date d’ajout (plus anciens)' },
 ];
 
 export function PatientsListPage() {
@@ -25,7 +32,7 @@ export function PatientsListPage() {
   const [sort, setSort] = useState<SortOption>('nom-asc');
   const [openDialog, setOpenDialog] = useState(false);
 
-  const [sortBy, sortOrder] = sort.split('-') as ['nom' | 'numeroDossier', 'asc' | 'desc'];
+  const [sortBy, sortOrder] = sort.split('-') as ['nom' | 'numeroDossier' | 'createdAt', 'asc' | 'desc'];
 
   const { data, isLoading } = useQuery({
     queryKey: ['patients', search, page, sort],
